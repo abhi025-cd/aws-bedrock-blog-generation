@@ -1,0 +1,95 @@
+# Blog Generation using AWS Bedrock
+
+## Project Overview
+
+This project is a serverless blog generation application built using AWS services. The application accepts a blog topic through an API request, invokes an AWS Lambda function, generates a blog using Amazon Bedrock, and stores the generated blog as a text file in Amazon S3.
+
+## AWS Services Used
+
+- AWS Lambda
+- Amazon API Gateway
+- Amazon Bedrock
+- Amazon S3
+- Amazon CloudWatch
+- Postman for API testing
+
+## Implementation Steps
+
+### 1. Create AWS Lambda Function
+
+Created an AWS Lambda function named `AWSBED`.
+
+- Selected Python as the runtime.
+- Added the Python script to `lambda_function.py`.
+- The Lambda function was designed to receive a blog topic, generate blog content using Amazon Bedrock, and save the generated blog to Amazon S3.
+- Deployed the Lambda function.
+
+### 2. Create API Gateway
+
+Created an API using Amazon API Gateway.
+
+- Selected HTTP API.
+- Named the API `bedrockapidemo`.
+- Created a POST route:
+  - Method: `POST`
+  - Path: `/blog-generation`
+- Attached the `AWSBED` Lambda function as the integration.
+
+### 3. Configure API Stage
+
+- Went to the Stages section in API Gateway.
+- Created a development stage named `dev`.
+- Deployed the API to the `dev` stage.
+- Obtained the API Invoke URL for testing.
+
+### 4. Create Amazon S3 Bucket
+
+Created an S3 bucket to store the generated blogs.
+
+- Bucket name: `awsbedrockcourse10101`
+- The generated blog is stored as a `.txt` file.
+- The Lambda function uses an S3 object key under the `blog-output/` path.
+
+### 5. Test the Application
+
+Used Postman to test the API.
+
+- Sent a POST request to the API Gateway `/blog-generation` endpoint.
+- The request triggered the AWSBED Lambda function.
+- Lambda processed the blog topic and called Amazon Bedrock for content generation.
+- The generated blog was saved to Amazon S3.
+
+### 6. Monitor Using CloudWatch
+
+Used Amazon CloudWatch to monitor Lambda execution.
+
+- Opened the Lambda log groups in CloudWatch.
+- Checked execution logs to verify the Lambda function's behavior and troubleshoot errors when required.
+
+### 7. Verify the Generated Blog
+
+After testing the API, opened the S3 bucket and verified that the generated blog was successfully stored as a `.txt` file.
+
+## Application Flow
+
+Postman
+    ↓
+API Gateway (`bedrockapidemo`)
+    ↓
+POST `/blog-generation`
+    ↓
+AWS Lambda (`AWSBED`)
+    ↓
+Amazon Bedrock
+    ↓
+Generated Blog
+    ↓
+Amazon S3 (`awsbedrockcourse10101`)
+    ↓
+Generated `.txt` file
+
+CloudWatch was used to monitor and troubleshoot the Lambda execution logs.
+
+## Key Learning
+
+Through this project, I learned how to build a serverless application using AWS Lambda, API Gateway, Amazon Bedrock, and Amazon S3. I also learned how to connect AWS services using Python and Boto3, expose a Lambda function through an HTTP API, test APIs using Postman, and monitor Lambda execution using CloudWatch.
